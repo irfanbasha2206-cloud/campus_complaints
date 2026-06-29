@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: campus-complaints
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SECRET_KEY
+        value: change-this-to-a-long-random-secret-key
+      - key: DATABASE_URL
+        value: postgresql://neondb_owner:npg_IKsYRSy7qJ4Z@ep-patient-frost-aoyuyyqb.c-2.ap-southeast-1.aws.neon.tech/neondb?sslmode=require
+      - key: ADMIN_EMAIL
+        value: admin123@gmail.com
+      - key: ADMIN_PASSWORD
+        value: admin123
+      - key: MAIL_SERVER
+        value: smtp.gmail.com
+      - key: MAIL_PORT
+        value: "587"
+      - key: MAIL_USE_TLS
+        value: "True"
+      - key: MAIL_USERNAME
+        value: hariviki7895@gmail.com
+      - key: MAIL_PASSWORD
+        value: kmvwrwphnjsfamtu
+      - key: MAIL_DEFAULT_SENDER
+        value: hariviki7895@gmail.com
+      - key: CLOUDINARY_CLOUD_NAME
+        value: dcutcedpo
+      - key: CLOUDINARY_API_KEY
+        value: "391992827249689"
+      - key: CLOUDINARY_API_SECRET
+        value: JTDFQBUrZskyawWrlSw7Ggn0FE8

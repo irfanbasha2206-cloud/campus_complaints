@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Campus Complaint System{% endblock %}
+
+{% block content %}
+<section class="hero-section text-white text-center py-5">
+    <div class="container py-5">
+        <h1 class="display-4 fw-bold mb-3">Intelligent Campus Infrastructure Management</h1>
+        <p class="lead mb-4 mx-auto hero-subtitle">
+            Report infrastructure issues, track maintenance progress, and help keep our campus safe and functional for everyone.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            {% if current_user_id and current_user_role != 'admin' %}
+                <a href="{{ url_for('file_complaint') }}" class="btn btn-warning btn-lg px-4">
+                    <i class="bi bi-plus-circle me-2"></i>File a Complaint
+                </a>
+                <a href="{{ url_for('dashboard') }}" class="btn btn-outline-light btn-lg px-4">My Dashboard</a>
+            {% elif current_user_id and current_user_role == 'admin' %}
+                <a href="{{ url_for('admin_dashboard') }}" class="btn btn-warning btn-lg px-4">Admin Dashboard</a>
+            {% else %}
+                <a href="{{ url_for('register') }}" class="btn btn-warning btn-lg px-4">Get Started</a>
+                <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg px-4">Login</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- PLACE YOUR CUSTOM CAMPUS CONTENT HERE -->
+<section class="custom-campus-content py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold text-primary">Your Campus, Your Voice</h2>
+            <p class="text-muted">Add your college name, photos, announcements, and contact details in this section.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm feature-card">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-megaphone display-5 text-primary mb-3"></i>
+                        <h5 class="card-title">Campus Announcements</h5>
+                        <p class="card-text text-muted">Placeholder for important campus updates and notices.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm feature-card">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-images display-5 text-primary mb-3"></i>
+                        <h5 class="card-title">Campus Gallery</h5>
+                        <p class="card-text text-muted">Placeholder for campus photos and infrastructure highlights.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm feature-card">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-telephone display-5 text-primary mb-3"></i>
+                        <h5 class="card-title">Contact Information</h5>
+                        <p class="card-text text-muted">Placeholder for maintenance office contact details.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- END CUSTOM CAMPUS CONTENT -->
+
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">How It Works</h2>
+            <p class="text-muted">A simple three-step process to report and resolve campus issues.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="step-card text-center p-4">
+                    <div class="step-number mx-auto mb-3">1</div>
+                    <h5>Register &amp; Login</h5>
+                    <p class="text-muted mb-0">Create your student account and sign in securely.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="step-card text-center p-4">
+                    <div class="step-number mx-auto mb-3">2</div>
+                    <h5>File a Complaint</h5>
+                    <p class="text-muted mb-0">Describe the issue, select the location, and optionally upload proof.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="step-card text-center p-4">
+                    <div class="step-number mx-auto mb-3">3</div>
+                    <h5>Track Progress</h5>
+                    <p class="text-muted mb-0">Monitor status updates via your dashboard and email notifications.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PLACE YOUR CUSTOM CAMPUS CONTENT HERE -->
+<section class="custom-campus-content py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h2 class="fw-bold mb-3">About Campus Infrastructure</h2>
+                <p class="mb-0 opacity-90">
+                    Use this section to describe your institution, infrastructure facilities,
+                    maintenance policies, or any custom information relevant to your campus.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                <a href="{{ url_for('register') }}" class="btn btn-warning btn-lg">Join Now</a>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- END CUSTOM CAMPUS CONTENT -->
+{% endblock %}

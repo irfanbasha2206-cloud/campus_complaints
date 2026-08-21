@@ -481,12 +481,12 @@ def file_complaint():
             send_complaint_submitted_emails(complaint, user)
             flash("Your complaint has been submitted successfully.", "success")
             return redirect(url_for("dashboard"))
-        except Exception as e:
-            import traceback
-            error_trace = traceback.format_exc()
-            return f"<h1>Debug Error</h1><pre>{error_trace}</pre>", 500
+    except Exception as e:
+        import traceback
+        error_trace = traceback.format_exc()
+        return f"<h1>Debug Error</h1><pre>{error_trace}</pre>", 500
         
-        return render_template("file_complaint.html", locations=LOCATIONS)
+    return render_template("file_complaint.html", locations=LOCATIONS)
 
 
 with app.app_context():

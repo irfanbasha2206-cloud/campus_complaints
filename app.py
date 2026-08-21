@@ -435,52 +435,57 @@ def file_complaint():
             flash("Please select a valid location.", "danger")
             return render_template("file_complaint.html", locations=LOCATIONS)
 
-        image_url = None
-        if image_file and image_file.filename:
-            if not allowed_file(image_file.filename):
-                flash(
-                    "Invalid image type. Allowed: png, jpg, jpeg, gif, webp.",
-                    "danger",
-                )
-                return render_template("file_complaint.html", locations=LOCATIONS)
-
-            if not cloudinary_configured():
-                flash(
-                    "Image upload is unavailable (Cloudinary not configured). "
-                    "Complaint saved without image.",
-                    "warning",
-                )
-            else:
-                try:
-                    filename = secure_filename(image_file.filename)
-                    upload_result = cloudinary.uploader.upload(
-                        image_file,
-                        folder="campus_complaints",
-                        public_id=f"{datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S')}_{filename.rsplit('.', 1)[0]}",
-                    )
-                    image_url = upload_result.get("secure_url")
-                except Exception as exc:
-                    logger.exception("Cloudinary upload failed: %s", exc)
+        try:
+            image_url = None
+            if image_file and image_file.filename:
+                if not allowed_file(image_file.filename):
                     flash(
-                        "Image upload failed. Complaint saved without image.",
+                        "Invalid image type. Allowed: png, jpg, jpeg, gif, webp.",
+                        "danger",
+                    )
+                    return render_template("file_complaint.html", locations=LOCATIONS)
+
+                if not cloudinary_configured():
+                    flash(
+                        "Image upload is unavailable (Cloudinary not configured). "
+                        "Complaint saved without image.",
                         "warning",
                     )
+                else:
+                    try:
+                        filename = secure_filename(image_file.filename)
+                        upload_result = cloudinary.uploader.upload(
+                            image_file,
+                            folder="campus_complaints",
+                            public_id=f"{datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S')}_{filename.rsplit('.', 1)[0]}",
+                        )
+                        image_url = upload_result.get("secure_url")
+                    except Exception as exc:
+                        logger.exception("Cloudinary upload failed: %s", exc)
+                        flash(
+                            "Image upload failed. Complaint saved without image.",
+                            "warning",
+                        )
 
-        user = db.session.get(User, session["user_id"])
-        complaint = Complaint(
-            title=title,
-            description=description,
-            location=location,
-            image_url=image_url,
-            status="Pending",
-            user_id=user.id,
-        )
-        db.session.add(complaint)
-        db.session.commit()
+            user = db.session.get(User, session["user_id"])
+            complaint = Complaint(
+                title=title,
+                description=description,
+                location=location,
+                image_url=image_url,
+                status="Pending",
+                user_id=user.id,
+            )
+            db.session.add(complaint)
+            db.session.commit()
 
-        send_complaint_submitted_emails(complaint, user)
-        flash("Your complaint has been submitted successfully.", "success")
-        return redirect(url_for("dashboard"))
+            send_complaint_submitted_emails(complaint, user)
+            flash("Your complaint has been submitted successfully.", "success")
+            return redirect(url_for("dashboard"))
+        except Exception as e:
+            import traceback
+            error_trace = traceback.format_exc()
+            return f"<h1>Debug Error</h1><pre>{error_trace}</pre>", 500
 
     return render_template("file_complaint.html", locations=LOCATIONS)
 

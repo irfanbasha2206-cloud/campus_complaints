@@ -417,25 +417,24 @@ def admin_dashboard():
 @app.route("/complaint/new", methods=["GET", "POST"])
 @login_required
 def file_complaint():
-    if session.get("role") == "admin":
-        flash("Admins cannot file complaints from this form.", "info")
-        return redirect(url_for("admin_dashboard"))
+    try:
+        if session.get("role") == "admin":
+            flash("Admins cannot file complaints from this form.", "info")
+            return redirect(url_for("admin_dashboard"))
 
-    if request.method == "POST":
-        title = request.form.get("title", "").strip()
-        description = request.form.get("description", "").strip()
-        location = request.form.get("location", "").strip()
-        image_file = request.files.get("image")
+        if request.method == "POST":
+            title = request.form.get("title", "").strip()
+            description = request.form.get("description", "").strip()
+            location = request.form.get("location", "").strip()
+            image_file = request.files.get("image")
 
-        if not title or not description or not location:
-            flash("Title, description, and location are required.", "danger")
-            return render_template("file_complaint.html", locations=LOCATIONS)
+            if not title or not description or not location:
+                flash("Title, description, and location are required.", "danger")
+                return render_template("file_complaint.html", locations=LOCATIONS)
 
-        if location not in LOCATIONS:
-            flash("Please select a valid location.", "danger")
-            return render_template("file_complaint.html", locations=LOCATIONS)
-
-        try:
+            if location not in LOCATIONS:
+                flash("Please select a valid location.", "danger")
+                return render_template("file_complaint.html", locations=LOCATIONS)
             image_url = None
             if image_file and image_file.filename:
                 if not allowed_file(image_file.filename):
@@ -486,8 +485,8 @@ def file_complaint():
             import traceback
             error_trace = traceback.format_exc()
             return f"<h1>Debug Error</h1><pre>{error_trace}</pre>", 500
-
-    return render_template("file_complaint.html", locations=LOCATIONS)
+        
+        return render_template("file_complaint.html", locations=LOCATIONS)
 
 
 with app.app_context():

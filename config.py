@@ -16,6 +16,10 @@ class Config:
     SECRET_KEY = os.environ.get("SECRET_KEY", "dev-secret-key-change-in-production")
     SQLALCHEMY_DATABASE_URI = _database_url()
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+    SQLALCHEMY_ENGINE_OPTIONS = {
+        "pool_pre_ping": True,
+        "pool_recycle": 300,
+    }
 
     ADMIN_EMAIL = os.environ.get("ADMIN_EMAIL", "admin@campus.com")
     ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "admin123")
